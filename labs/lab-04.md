@@ -32,35 +32,35 @@ Insert a row:
 
 ```sql
 INSERT INTO users (first_name, last_name, title)
-VALUES ('Ethan', 'Nguyen', 'Mr.');
+VALUES ('David', 'Johnson', 'Mr.');
 ```
 
 Select by partition key:
 
 ```sql
-SELECT * FROM users WHERE last_name = 'Nguyen';
+SELECT * FROM users WHERE last_name = 'Johnson';
 ```
 
-Result: row for `Ethan Nguyen`.
+Result: row for `David Johnson`.
 
 Insert another user with the same last name:
 
 ```sql
 INSERT INTO users (first_name, last_name, title)
-VALUES ('Wanda', 'Nguyen', 'Mrs.');
+VALUES ('Sarah', 'Johnson', 'Mrs.');
 ```
 
 Query again:
 
 ```sql
-SELECT * FROM users WHERE last_name = 'Nguyen';
+SELECT * FROM users WHERE last_name = 'Johnson';
 ```
 
 Now two rows appear. To target one row, use the full primary key:
 
 ```sql
 SELECT * FROM users
-WHERE last_name = 'Nguyen' AND first_name = 'Ethan';
+WHERE last_name = 'Johnson' AND first_name = 'David';
 ```
 
 ### Missing values
@@ -69,13 +69,13 @@ Insert a row without `title`:
 
 ```sql
 INSERT INTO users (first_name, last_name)
-VALUES ('Mary', 'Rodriguez');
+VALUES ('Emma', 'Wong');
 ```
 
 Query:
 
 ```sql
-SELECT * FROM users WHERE last_name = 'Rodriguez';
+SELECT * FROM users WHERE last_name = 'Wong';
 ```
 
 The `title` is returned as `null`.
@@ -95,16 +95,16 @@ Insert two rows with the same primary key:
 
 ```sql
 INSERT INTO users (first_name, middle_initial, last_name, title)
-VALUES ('Ethan', 'S', 'Nguyen', 'Mr.');
+VALUES ('David', 'S', 'Johnson', 'Mr.');
 
 INSERT INTO users (first_name, middle_initial, last_name, title)
-VALUES ('Ethan', 'R', 'Nguyen', 'Mr.');
+VALUES ('David', 'R', 'Johnson', 'Mr.');
 ```
 
 Query:
 
 ```sql
-SELECT * FROM users WHERE first_name = 'Ethan' AND last_name = 'Nguyen';
+SELECT * FROM users WHERE first_name = 'David' AND last_name = 'Johnson';
 ```
 
 Only one row is returned, with `middle_initial = 'R'`. Cassandra overwrote the previous row because both inserts used the same primary key. This illustrates **upsert** behavior: inserts and updates are treated the same.
@@ -133,7 +133,7 @@ Manually set a timestamp during a write:
 ```sql
 UPDATE users USING TIMESTAMP 1714378200000000
 SET middle_initial = 'Q'
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Emma' AND last_name = 'Wong';
 ```
 
 Verify:
@@ -142,7 +142,7 @@ Verify:
 SELECT first_name, middle_initial, last_name,
        writetime(middle_initial)
 FROM users
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Emma' AND last_name = 'Wong';
 ```
 
 ------
@@ -156,7 +156,7 @@ Check TTL for a column:
 ```sql
 SELECT first_name, last_name, ttl(title)
 FROM users
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Emma' AND last_name = 'Wong';
 ```
 
 Update with TTL:
@@ -164,7 +164,7 @@ Update with TTL:
 ```sql
 UPDATE users USING TTL 3600
 SET middle_initial = 'Z'
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Emma' AND last_name = 'Wong';
 ```
 
 Verify:
@@ -173,7 +173,7 @@ Verify:
 SELECT first_name, middle_initial, last_name,
        ttl(middle_initial)
 FROM users
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Emma' AND last_name = 'Wong';
 ```
 
 Insert with TTL:
@@ -201,7 +201,7 @@ CQL supports JSON for reading and writing.
 Select as JSON:
 
 ```sql
-SELECT JSON * FROM users WHERE last_name = 'Nguyen';
+SELECT JSON * FROM users WHERE last_name = 'Johnson';
 ```
 
 Result: a JSON string representing rows.

@@ -85,15 +85,15 @@ Insert a row:
 
 ```sql
 INSERT INTO users (first_name, last_name, title)
-VALUES ('Bill', 'Nguyen', 'Mr.');
+VALUES ('David', 'Johnson', 'Mr.');
 ```
 
 You can insert more rows to experiment:
 
 ```sql
-INSERT INTO users (first_name, last_name, title) VALUES ('Anna',  'Nguyen', 'Dr.');
-INSERT INTO users (first_name, last_name, title) VALUES ('Bill',  'Smith',  'Mr.');
-INSERT INTO users (first_name, last_name, title) VALUES ('Carla', 'Nguyen', 'Ms.');
+INSERT INTO users (first_name, last_name, title) VALUES ('Sarah', 'Johnson', 'Dr.');
+INSERT INTO users (first_name, last_name, title) VALUES ('Alex',  'Garcia',  'Mr.');
+INSERT INTO users (first_name, last_name, title) VALUES ('Emma',  'Wong',    'Ms.');
 ```
 
 > CQL is **upsert-by-primary-key**: inserting with the same primary key overwrites existing values for that row’s columns.
@@ -106,21 +106,21 @@ Query by **full primary key** (partition + clustering):
 
 ```sql
 SELECT * FROM users
-WHERE last_name = 'Nguyen' AND first_name = 'Bill';
+WHERE last_name = 'Johnson' AND first_name = 'David';
 ```
 
 Query by **partition key only** (valid):
 
 ```sql
 SELECT * FROM users
-WHERE last_name = 'Nguyen';
+WHERE last_name = 'Johnson';
 ```
 
 Attempting to query by **clustering column only** (invalid; missing partition key) results in an error:
 
 ```sql
 SELECT * FROM users
-WHERE first_name = 'Bill';
+WHERE first_name = 'David';
 ```
 
 Why? Cassandra routes reads by **partition key**. You must provide it, optionally followed by a prefix of clustering columns (in order) for efficient lookups and ranges.
@@ -144,28 +144,28 @@ Delete a **column** (non-key columns only):
 ```sql
 DELETE title
 FROM users
-WHERE last_name = 'Nguyen' AND first_name = 'Bill';
+WHERE last_name = 'Johnson' AND first_name = 'David';
 ```
 
 Verify:
 
 ```sql
 SELECT * FROM users
-WHERE last_name = 'Nguyen' AND first_name = 'Bill';
+WHERE last_name = 'Johnson' AND first_name = 'David';
 ```
 
 Delete the **entire row**:
 
 ```sql
 DELETE FROM users
-WHERE last_name = 'Nguyen' AND first_name = 'Bill';
+WHERE last_name = 'Johnson' AND first_name = 'David';
 ```
 
 Verify the row is gone:
 
 ```sql
 SELECT * FROM users
-WHERE last_name = 'Nguyen' AND first_name = 'Bill';
+WHERE last_name = 'Johnson' AND first_name = 'David';
 ```
 
 > Deleting requires the full primary key identifying the row (partition + clustering). Partition-only deletes affect all rows in that partition.

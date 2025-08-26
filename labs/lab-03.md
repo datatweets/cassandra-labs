@@ -33,9 +33,9 @@ Insert and query text values:
 
 ```sql
 INSERT INTO users (first_name, last_name, title)
-VALUES ('Bill', 'Nguyen', 'Mr.');
+VALUES ('David', 'Johnson', 'Mr.');
 
-SELECT * FROM users WHERE last_name = 'Nguyen';
+SELECT * FROM users WHERE last_name = 'Johnson';
 ```
 
 ------
@@ -64,13 +64,13 @@ Update a record:
 ```sql
 UPDATE users
 SET logins = 1
-WHERE first_name = 'Bill' AND last_name = 'Nguyen';
+WHERE first_name = 'David' AND last_name = 'Johnson';
 ```
 
 Query:
 
 ```sql
-SELECT * FROM users WHERE last_name = 'Nguyen';
+SELECT * FROM users WHERE last_name = 'Johnson';
 ```
 
 ------
@@ -104,7 +104,7 @@ Update using explicit value:
 ```sql
 UPDATE users
 SET account_created = '2015-06-15T20:05:07-0700'
-WHERE first_name = 'Bill' AND last_name = 'Nguyen';
+WHERE first_name = 'David' AND last_name = 'Johnson';
 ```
 
 Or use current time:
@@ -112,19 +112,19 @@ Or use current time:
 ```sql
 UPDATE users
 SET account_created = currentTimestamp()
-WHERE first_name = 'Bill' AND last_name = 'Nguyen';
+WHERE first_name = 'David' AND last_name = 'Johnson';
 ```
 
 Query:
 
 ```sql
-SELECT * FROM users WHERE last_name = 'Nguyen';
+SELECT * FROM users WHERE last_name = 'Johnson';
 ```
 
 Convert to date only:
 
 ```sql
-SELECT toDate(account_created) FROM users WHERE last_name = 'Nguyen';
+SELECT toDate(account_created) FROM users WHERE last_name = 'Johnson';
 ```
 
 ------
@@ -142,12 +142,12 @@ Add an ID column:
 ALTER TABLE users ADD id uuid;
 ```
 
-Update Mary’s row with a generated UUID:
+Update Sarah’s row with a generated UUID:
 
 ```sql
 UPDATE users
 SET id = uuid()
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Query:
@@ -155,7 +155,7 @@ Query:
 ```sql
 SELECT first_name, id
 FROM users
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 ------
@@ -178,7 +178,7 @@ CREATE TABLE user_visits (
 );
 ```
 
-Increment Mary’s visits:
+Increment Sarah’s visits:
 
 ```sql
 UPDATE user_visits
@@ -212,7 +212,7 @@ Add an email:
 ```sql
 UPDATE users
 SET emails = { 'mary@example.com' }
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Append another:
@@ -220,7 +220,7 @@ Append another:
 ```sql
 UPDATE users
 SET emails = emails + { 'mary.rodriguez.AZ@gmail.com' }
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Remove an item:
@@ -228,7 +228,7 @@ Remove an item:
 ```sql
 UPDATE users
 SET emails = emails - { 'mary@example.com' }
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Clear entire set:
@@ -236,7 +236,7 @@ Clear entire set:
 ```sql
 UPDATE users
 SET emails = {}
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 ------
@@ -256,7 +256,7 @@ Insert a number:
 ```sql
 UPDATE users
 SET phone_numbers = ['1-800-999-9999']
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Append another:
@@ -264,7 +264,7 @@ Append another:
 ```sql
 UPDATE users
 SET phone_numbers = phone_numbers + ['480-111-1111']
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Prepend to the front:
@@ -272,7 +272,7 @@ Prepend to the front:
 ```sql
 UPDATE users
 SET phone_numbers = ['480-123-4567'] + phone_numbers
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Update by index:
@@ -280,7 +280,7 @@ Update by index:
 ```sql
 UPDATE users
 SET phone_numbers[1] = '480-111-1111'
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Remove by value:
@@ -288,7 +288,7 @@ Remove by value:
 ```sql
 UPDATE users
 SET phone_numbers = phone_numbers - ['480-111-1111']
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Delete by index:
@@ -296,7 +296,7 @@ Delete by index:
 ```sql
 DELETE phone_numbers[0]
 FROM users
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 ------
@@ -316,14 +316,14 @@ Insert values:
 ```sql
 UPDATE users
 SET login_sessions = { now(): 13, now(): 18 }
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Query:
 
 ```sql
 SELECT login_sessions FROM users
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 You can also reference individual entries by key.
@@ -362,14 +362,14 @@ SET addresses = addresses + {
   'home': { street: '7712 E. Broadway', city: 'Tucson',
             state: 'AZ', zip_code: 85715 }
 }
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 Query:
 
 ```sql
 SELECT addresses FROM users
-WHERE first_name = 'Mary' AND last_name = 'Rodriguez';
+WHERE first_name = 'Sarah' AND last_name = 'Garcia';
 ```
 
 ------
